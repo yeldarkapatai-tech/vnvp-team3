@@ -1,0 +1,38 @@
+title: Slammer-style UDP/1434 packet between the emulation hosts
+id: 7e2b1a2e-0003-4a9a-9f0e-slammer03srchost
+status: experimental
+description: >
+    Most specific variant: matches the exact emulation path used in this
+    lab -- Kali (192.168.56.102) and the Win10 listener (192.168.56.106)
+    exchanging traffic on UDP/1434. Matches on either SourcePort or
+    DestinationPort = 1434 and either host as source or destination, since
+    Sysmon Event ID 3 can log the listener side of the exchange with 1434
+    as the source port. Used to confirm the rule fires precisely on the
+    team's own safe-emulation script.
+references:
+    - Team 3 lab plan, VNVP_Team3_Stage1.pdf
+author: Team 3 - VNVP CYB3003-ENG-2
+date: 2026/12/11
+tags:
+    - attack.impact
+    - attack.t1498.001
+logsource:
+    product: windows
+    category: network_connection
+detection:
+    selection_base:
+        EventID: 3
+        Protocol: udp
+    selection_port:
+        - DestinationPort: 1434
+        - SourcePort: 1434
+    selection_hosts:
+        - SourceIp: '192.168.56.102'
+          DestinationIp: '192.168.56.106'
+        - SourceIp: '192.168.56.106'
+          DestinationIp: '192.168.56.102'
+    condition: selection_base and selection_port and selection_hosts
+falsepositives:
+    - None expected inside the isolated lab; this pairing of hosts should
+      never appear outside the team's own test
+level: high

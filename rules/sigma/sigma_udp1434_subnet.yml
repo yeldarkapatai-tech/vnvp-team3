@@ -1,0 +1,32 @@
+title: Slammer-style UDP/1434 traffic inside the isolated lab subnet
+id: 7e2b1a2e-0002-4a9a-9f0e-slammer02subnet
+status: experimental
+description: >
+    Narrower variant of the generic UDP/1434 rule, scoped to the team's
+    VirtualBox host-only lab subnet (192.168.56.0/24). Matches on either
+    SourcePort or DestinationPort = 1434, since Sysmon Event ID 3 can log
+    the listener side of the exchange with 1434 as the source port.
+references:
+    - CAIDA, "The Spread of the Sapphire/Slammer Worm"
+author: Team 3 - VNVP CYB3003-ENG-2
+date: 2026/12/11
+tags:
+    - attack.impact
+    - attack.t1498
+logsource:
+    product: windows
+    category: network_connection
+detection:
+    selection_base:
+        EventID: 3
+        Protocol: udp
+        SourceIp|startswith: '192.168.56.'
+        DestinationIp|startswith: '192.168.56.'
+    selection_port:
+        - DestinationPort: 1434
+        - SourcePort: 1434
+    condition: selection_base and selection_port
+falsepositives:
+    - Any other legitimate UDP/1434 traffic the team itself generates inside
+      the same lab subnet
+level: high

@@ -1,0 +1,33 @@
+title: Slammer-style UDP/1434 network connection (Sysmon)
+id: 7e2b1a2e-0001-4a9a-9f0e-slammer01generic
+status: experimental
+description: >
+    Detects a UDP connection on port 1434 (SQL Server Resolution Service),
+    the port Slammer/Sapphire exploits and scans outward on. Matches on
+    either SourcePort or DestinationPort = 1434, since Sysmon Event ID 3
+    can log the listener side of the exchange with 1434 as the source port.
+    Observed via Sysmon Event ID 3 (network connection).
+references:
+    - CAIDA, "The Spread of the Sapphire/Slammer Worm"
+    - CERT/CC CA-2003-04
+    - Microsoft Security Bulletin MS02-039
+author: Team 3 - VNVP CYB3003-ENG-2
+date: 2026/12/11
+tags:
+    - attack.impact
+    - attack.t1498
+logsource:
+    product: windows
+    category: network_connection
+detection:
+    selection_base:
+        EventID: 3
+        Protocol: udp
+    selection_port:
+        - DestinationPort: 1434
+        - SourcePort: 1434
+    condition: selection_base and selection_port
+falsepositives:
+    - Legitimate SQL Server / MSDE Resolution Service traffic on networks that
+      still expose UDP 1434
+level: high
