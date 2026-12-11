@@ -1,8 +1,0 @@
-This folder should contain sysmonconfig-export.xml -- the Sysmon configuration
-actually installed on the Win10 VM (192.168.56.106).
-
-It is currently only on the Win10 VM itself, in:
-  C:\Users\Yeldar\Downloads\sysmon-config-master\sysmon-config-master\sysmonconfig-export.xml
-
-Copy that file into this "lab/" folder (via shared folder / clipboard, same way
-other files were moved) and delete this placeholder file before pushing.
